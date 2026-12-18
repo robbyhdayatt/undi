@@ -409,6 +409,36 @@ export const EventsPanel: React.FC<EventsPanelProps> = ({
             </div>
 
             <div>
+              <div className="flex items-center justify-between text-xs font-semibold text-[#524D45]">
+                <label htmlFor="evt-font-scale">Ukuran Font Layar Utama</label>
+                <div className="flex items-center gap-2">
+                  {(activeEvent.fontScale ?? 1) !== 1 && (
+                    <button
+                      type="button"
+                      onClick={() => updateActiveEvent({ fontScale: 1 })}
+                      className="text-[11px] font-semibold text-[#9A7213] hover:underline"
+                    >
+                      Reset 100%
+                    </button>
+                  )}
+                  <span className="font-mono-tabular text-[#1A1815]">
+                    {Math.round((activeEvent.fontScale ?? 1) * 100)}%
+                  </span>
+                </div>
+              </div>
+              <input
+                id="evt-font-scale"
+                type="range"
+                min={0.7}
+                max={1.5}
+                step={0.05}
+                value={activeEvent.fontScale ?? 1}
+                onChange={(e) => updateActiveEvent({ fontScale: Number(e.target.value) })}
+                className="mt-1.5 w-full accent-[#1A1815]"
+              />
+            </div>
+
+            <div>
               <label htmlFor="evt-theme" className="block text-xs font-semibold text-[#524D45]">
                 Gaya Bingkai Lotre
               </label>

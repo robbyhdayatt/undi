@@ -48,6 +48,7 @@ export interface EventConfig {
   cardTheme: CardTheme;
   lotteryDesign?: LotteryDesign;
   fontStyle?: StageFontStyle;
+  fontScale?: number; // 0.7 - 1.5 (default 1)
   accentColor: string;
   textColor: string;
   layout: StageLayout;

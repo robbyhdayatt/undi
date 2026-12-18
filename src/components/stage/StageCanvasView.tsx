@@ -115,6 +115,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
 
   const cardTheme = getThemeCardStyle(event.cardTheme, event.accentColor);
   const stageFont = getFontFamily(event.fontStyle);
+  const fontScale = event.fontScale ?? 1;
   const lotteryDesign: LotteryDesign = event.lotteryDesign ?? 'split-flap';
 
   const handlePointerDown = (key: LayoutKey, e: React.PointerEvent<HTMLDivElement>) => {
@@ -211,7 +212,9 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
             return <span key={idx} className={tileMode ? 'w-[0.9cqmin] shrink-0' : 'w-[0.35em] shrink-0'} />;
           }
 
-          const cellHeight = tileMode ? 'clamp(32px, 4.9cqmin, 68px)' : '1.25em';
+          const cellHeight = tileMode
+            ? 'calc(clamp(38px, 5.9cqmin, 82px) * var(--stage-font-scale, 1))'
+            : '1.25em';
           const reelDuration = `${340 + ((idx * 53) % 190)}ms`;
           const reelDelay = `-${(idx * 71) % 300}ms`;
 
@@ -222,11 +225,19 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
               style={{
                 flex: tileMode && !allowWrap ? '1 1 0' : '0 0 auto',
                 minWidth: tileMode ? 0 : '0.68em',
-                maxWidth: tileMode ? 'clamp(22px, 2.75cqmin, 44px)' : undefined,
-                width: tileMode ? (allowWrap ? 'clamp(20px, 2.6cqmin, 40px)' : undefined) : '0.68em',
+                maxWidth: tileMode
+                  ? 'calc(clamp(26px, 3.2cqmin, 52px) * var(--stage-font-scale, 1))'
+                  : undefined,
+                width: tileMode
+                  ? allowWrap
+                    ? 'calc(clamp(24px, 3cqmin, 46px) * var(--stage-font-scale, 1))'
+                    : undefined
+                  : '0.68em',
                 height: cellHeight,
                 borderRadius: tileMode ? '0.7cqmin' : '0.18em',
-                fontSize: tileMode ? 'clamp(0.82rem, 2.25cqmin, 2.1rem)' : 'inherit',
+                fontSize: tileMode
+                  ? 'calc(clamp(1rem, 2.85cqmin, 2.65rem) * var(--stage-font-scale, 1))'
+                  : 'inherit',
                 backgroundColor: tileMode
                   ? isLocked
                     ? `${event.accentColor}26`
@@ -276,13 +287,13 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
 
   const renderStatusPill = () => (
     <div
-      className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-semibold"
+      className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-semibold"
       style={{
         backgroundColor:
           phase === 'revealed' ? `${event.accentColor}26` : cardTheme.slotBg,
         color: phase === 'revealed' ? event.accentColor : cardTheme.textMuted,
         border: `1px solid ${event.accentColor}55`,
-        fontSize: 'clamp(0.72rem, 1.55cqmin, 1.1rem)',
+        fontSize: 'calc(clamp(0.9rem, 2.05cqmin, 1.45rem) * var(--stage-font-scale, 1))',
       }}
     >
       {phase === 'revealed' ? (
@@ -320,7 +331,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
                 lotteryDesign === 'spotlight-minimal'
                   ? event.textColor
                   : cardTheme.textPrimary,
-              fontSize: 'clamp(1.3rem, 4.1cqmin, 3.75rem)',
+              fontSize: 'calc(clamp(1.65rem, 5.2cqmin, 4.8rem) * var(--stage-font-scale, 1))',
               lineHeight: 1.15,
               textShadow:
                 lotteryDesign === 'spotlight-minimal'
@@ -330,6 +341,24 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
           >
             {winner.nama}
           </div>
+          {winner.nomorHp && winner.nomorHp !== '-' && (
+            <div
+              className="font-mono-tabular mt-2 font-semibold tracking-wide"
+              style={{
+                color:
+                  lotteryDesign === 'spotlight-minimal'
+                    ? `${event.textColor}E0`
+                    : cardTheme.textMuted,
+                fontSize: 'calc(clamp(1.1rem, 2.75cqmin, 2.1rem) * var(--stage-font-scale, 1))',
+                textShadow:
+                  lotteryDesign === 'spotlight-minimal'
+                    ? '0 2px 12px rgba(0, 0, 0, 0.7)'
+                    : 'none',
+              }}
+            >
+              {winner.nomorHp}
+            </div>
+          )}
         </div>
       ) : (
         <p
@@ -339,7 +368,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
               lotteryDesign === 'spotlight-minimal'
                 ? `${event.textColor}CC`
                 : cardTheme.textMuted,
-            fontSize: 'clamp(0.82rem, 1.8cqmin, 1.3rem)',
+            fontSize: 'calc(clamp(1rem, 2.3cqmin, 1.65rem) * var(--stage-font-scale, 1))',
           }}
         >
           {isRollingOrStopping
@@ -367,15 +396,15 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
           }}
         >
           <div
-            className="inline-flex items-center gap-2 rounded-full px-4 py-1 font-bold"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-bold"
             style={{
               backgroundColor: `${event.accentColor}26`,
               color: event.accentColor,
               border: `1px solid ${event.accentColor}66`,
-              fontSize: 'clamp(0.75rem, 1.65cqmin, 1.15rem)',
+              fontSize: 'calc(clamp(0.92rem, 2.15cqmin, 1.5rem) * var(--stage-font-scale, 1))',
             }}
           >
-            <Award className="h-4 w-4 shrink-0" strokeWidth={2} />
+            <Award className="h-5 w-5 shrink-0" strokeWidth={2} />
             <span>
               Rekap Pemenang — {activePrize?.namaHadiah ?? 'Hadiah'}
             </span>
@@ -385,12 +414,12 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
             className={`mt-4 grid w-full gap-[1.1cqmin] text-left ${
               useTwoCols ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
             }`}
-            style={{ maxHeight: '48cqh', overflowY: 'auto' }}
+            style={{ maxHeight: '52cqh', overflowY: 'auto' }}
           >
             {prizeWinners.map((item, idx) => (
               <div
                 key={item.recordId}
-                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5"
+                className="flex items-center gap-3.5 rounded-xl px-4 py-3"
                 style={{
                   backgroundColor: cardTheme.slotBg,
                   border: `1px solid ${event.accentColor}38`,
@@ -399,9 +428,9 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
                 <span
                   className="font-mono-tabular flex shrink-0 items-center justify-center rounded-lg font-extrabold"
                   style={{
-                    width: 'clamp(26px, 3.4cqmin, 42px)',
-                    height: 'clamp(26px, 3.4cqmin, 42px)',
-                    fontSize: 'clamp(0.78rem, 1.6cqmin, 1.1rem)',
+                    width: 'clamp(30px, 4.1cqmin, 50px)',
+                    height: 'clamp(30px, 4.1cqmin, 50px)',
+                    fontSize: 'calc(clamp(0.92rem, 2cqmin, 1.35rem) * var(--stage-font-scale, 1))',
                     backgroundColor: `${event.accentColor}26`,
                     color: event.accentColor,
                     border: `1px solid ${event.accentColor}55`,
@@ -414,7 +443,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
                     className="truncate font-extrabold"
                     style={{
                       color: cardTheme.textPrimary,
-                      fontSize: 'clamp(0.9rem, 2.05cqmin, 1.55rem)',
+                      fontSize: 'calc(clamp(1.1rem, 2.65cqmin, 2rem) * var(--stage-font-scale, 1))',
                       lineHeight: 1.2,
                     }}
                   >
@@ -424,11 +453,22 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
                     className="font-mono-tabular truncate font-semibold"
                     style={{
                       color: event.accentColor,
-                      fontSize: 'clamp(0.75rem, 1.5cqmin, 1.1rem)',
+                      fontSize: 'calc(clamp(0.9rem, 1.95cqmin, 1.45rem) * var(--stage-font-scale, 1))',
                     }}
                   >
                     {item.nomorRangka}
                   </p>
+                  {item.nomorHp && item.nomorHp !== '-' && (
+                    <p
+                      className="font-mono-tabular truncate font-medium"
+                      style={{
+                        color: cardTheme.textMuted,
+                        fontSize: 'calc(clamp(0.85rem, 1.75cqmin, 1.3rem) * var(--stage-font-scale, 1))',
+                      }}
+                    >
+                      {item.nomorHp}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
@@ -454,7 +494,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
           >
             <div
               className="break-all tracking-wider"
-              style={{ fontSize: 'clamp(1.25rem, 4.3cqmin, 4rem)', lineHeight: 1.15 }}
+              style={{ fontSize: 'calc(clamp(1.4rem, 4.7cqmin, 4.4rem) * var(--stage-font-scale, 1))', lineHeight: 1.15 }}
             >
               {renderAnimatedChars(false)}
             </div>
@@ -485,7 +525,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
               className="font-mono-tabular font-semibold"
               style={{
                 color: cardTheme.textMuted,
-                fontSize: 'clamp(0.7rem, 1.45cqmin, 1rem)',
+                fontSize: 'calc(clamp(0.88rem, 1.9cqmin, 1.35rem) * var(--stage-font-scale, 1))',
               }}
             >
               {activePrize ? activePrize.namaHadiah : 'Undian Utama'}
@@ -507,7 +547,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
       <div
         className="flex flex-col items-center text-center"
         style={{
-          width: useSplitTiles ? 'clamp(290px, 55cqw, 1020px)' : 'clamp(270px, 48cqw, 920px)',
+          width: useSplitTiles ? 'clamp(300px, 58cqw, 1080px)' : 'clamp(280px, 50cqw, 960px)',
           padding: 'clamp(16px, 3.2cqmin, 40px)',
           borderRadius: 'clamp(16px, 2.4cqmin, 28px)',
           background: cardTheme.background,
@@ -534,7 +574,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
           ) : (
             <div
               className="break-all tracking-wider"
-              style={{ fontSize: 'clamp(1.15rem, 3.9cqmin, 3.6rem)', lineHeight: 1.15 }}
+              style={{ fontSize: 'calc(clamp(1.3rem, 4.3cqmin, 4rem) * var(--stage-font-scale, 1))', lineHeight: 1.15 }}
             >
               {renderAnimatedChars(false)}
             </div>
@@ -552,10 +592,11 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
       className="stage-viewport h-full w-full select-none"
       style={{
         fontFamily: stageFont,
+        '--stage-font-scale': fontScale,
         background: event.backgroundDataUrl
           ? '#0E0D0B'
           : 'radial-gradient(circle at 50% 18%, #292318 0%, #141210 56%, #0B0A09 100%)',
-      }}
+      } as React.CSSProperties}
     >
       {/* Background image */}
       {event.backgroundDataUrl ? (
@@ -653,7 +694,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
                 className="px-3 py-1 font-extrabold tracking-tight"
                 style={{
                   color: event.textColor,
-                  fontSize: 'clamp(1.1rem, 4.3cqmin, 4.25rem)',
+                  fontSize: 'calc(clamp(1.45rem, 5.4cqmin, 5.25rem) * var(--stage-font-scale, 1))',
                   lineHeight: 1.12,
                   textShadow: '0 4px 20px rgba(0, 0, 0, 0.65)',
                 }}
@@ -728,7 +769,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
                 className="mt-2.5 font-extrabold"
                 style={{
                   color: event.textColor,
-                  fontSize: 'clamp(1.05rem, 2.95cqmin, 2.5rem)',
+                  fontSize: 'calc(clamp(1.3rem, 3.8cqmin, 3.25rem) * var(--stage-font-scale, 1))',
                   lineHeight: 1.2,
                   textShadow: '0 3px 16px rgba(0, 0, 0, 0.85)',
                 }}
@@ -741,7 +782,7 @@ export const StageCanvasView: React.FC<StageCanvasViewProps> = ({
                   className="tabular-nums mt-1 font-semibold"
                   style={{
                     color: event.accentColor,
-                    fontSize: 'clamp(0.78rem, 1.7cqmin, 1.25rem)',
+                    fontSize: 'calc(clamp(0.95rem, 2.25cqmin, 1.65rem) * var(--stage-font-scale, 1))',
                     textShadow: '0 2px 10px rgba(0, 0, 0, 0.85)',
                   }}
                 >

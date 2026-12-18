@@ -33,6 +33,7 @@ export function createDefaultEvent(): EventConfig {
     cardTheme: 'obsidian-gold',
     lotteryDesign: 'split-flap',
     fontStyle: 'ibm-modern',
+    fontScale: 1,
     accentColor: '#D4AF37',
     textColor: '#FAF8F5',
     layout: structuredClone(DEFAULT_STAGE_LAYOUT),
